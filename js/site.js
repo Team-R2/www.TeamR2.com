@@ -72,6 +72,13 @@
         return;
       }
       e.preventDefault();
+      // hCaptcha: make sure the box was checked before sending
+      var cap = form.querySelector('[name="h-captcha-response"]');
+      if (window.hcaptcha && form.querySelector('.h-captcha') && (!cap || !cap.value)) {
+        status.className = 'form-status err';
+        status.textContent = 'Please check the “I am human” box above, then send again.';
+        return;
+      }
       var btn = form.querySelector('button[type="submit"]');
       var label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Sending…';
@@ -102,7 +109,11 @@
           status.className = 'form-status err';
           status.textContent = 'Something went wrong sending the form. Please email info@TeamR2.com.';
         })
-        .finally(function () { btn.disabled = false; btn.textContent = label; });
+        .finally(function () {
+          btn.disabled = false; btn.textContent = label;
+          // A captcha token works once, so give the visitor a fresh box
+          if (window.hcaptcha) { try { window.hcaptcha.reset(); } catch (err) {} }
+        });
     });
   }
 })();

@@ -204,10 +204,14 @@ def layout(filename, title, description, body, schema=True):
     </div>
   </div>
 </footer>
-<script src="js/site.js" defer></script>
+<script src="js/site.js" defer></script>{CAPTCHA_JS if 'id="quote-form"' in body else ""}
 </body>
 </html>
 '''
+
+# Spam check on the Web3Forms forms: hCaptcha through Web3Forms' free proxy
+# (no hCaptcha account or keys). Turned on in the Web3Forms dashboard.
+CAPTCHA_JS = '\n<script src="https://web3forms.com/client/script.js" async defer></script>'
 
 PAGES = {}
 
@@ -800,6 +804,7 @@ page_hero("Contact", "Request a bid",
               <span>Optional: By checking this box, you agree to receive SMS messages from Team R2, including 1:1 texts with Team R2 employees about your orders, pickups, deliveries and job schedules, and links to your shipments and production batches. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of purchase. View our <a href="privacy-policy.html">Privacy Policy</a> and <a href="sms.html">Terms &amp; Conditions</a>.</span></label>
           </div>
           <div class="full">
+            <div class="h-captcha" data-captcha="true"></div>
             <button class="btn btn-primary" type="submit">Send request</button>
             <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
           </div>
@@ -931,6 +936,7 @@ page_hero("Text messaging", "Text with the Team R2 team handling your order.",
               <span>By checking this box, you agree to receive SMS messages from Team R2, including 1:1 texts with Team R2 employees about your orders, pickups, deliveries and job schedules, and links to your shipments and production batches. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of purchase. View our <a href="privacy-policy.html">Privacy Policy</a> and <a href="sms.html">Terms &amp; Conditions</a>.</span></label>
           </div>
           <div class="full">
+            <div class="h-captcha" data-captcha="true"></div>
             <button class="btn btn-primary" type="submit">Sign me up</button>
             <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
           </div>

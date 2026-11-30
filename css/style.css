@@ -253,6 +253,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(230,92,0,.3)
 .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .85rem; color: var(--ink-2); }
 .consent input { flex: 0 0 auto; margin-top: 3px; }
 .hp { position: absolute; left: -5000px; }
+.h-captcha { margin-bottom: 16px; min-height: 78px; }
 .form-status { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); display: none; }
 .form-status.ok { display: block; background: #EAF7EE; color: #11552A; border: 1px solid #BFE5CB; }
 .form-status.err { display: block; background: #FDECEC; color: #7A1212; border: 1px solid #F3C3C3; }
