@@ -676,7 +676,7 @@ page_hero("Installation", "Ductwork installation",
 <section>
   <div class="container">
     <div class="section-head"><span class="eyebrow">The R2 advantage</span><h2>Installation backed by our own shop</h2>
-      <p class="lead">We run the shop and the install crew, so we control the schedule from start to finish and never wait on an outside supplier.</p></div>
+      <p class="lead">We run the shop and the install crew, so the ductwork we build moves on one schedule from the shop floor to your job site.</p></div>
     <div class="grid g3">
       {feature("box", "One source", "The duct and the crew come from the same company, so you have one call to make.")}
       {feature("bolt", "Faster lead times", "Our shop builds on demand for our active install jobs, so you get material sooner.")}
@@ -695,8 +695,10 @@ page_hero("Installation", "Ductwork installation",
       <span class="eyebrow">Scope</span>
       <h2>What our crews install</h2>
       <ul class="checklist">
-        <li>Rectangular, round and oval spiral pipe, and long seam welded</li>
-        <li>Grease, flue, and fume/lab exhaust systems</li>
+        <li>Every type of ductwork we fabricate: rectangular, round and oval spiral pipe, and long seam welded</li>
+        <li>UL listed grease duct, flue pipe, and fume/lab exhaust systems</li>
+        <li>PVC, CPVC, and FRP ductwork</li>
+        <li>Underground poly duct</li>
         <li>Dust collectors and ductwork systems</li>
         <li>Specialty housings</li>
       </ul>
