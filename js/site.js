@@ -10,6 +10,22 @@
     });
   }
 
+  // Manufacturing submenu (arrow button; hover is handled in the CSS)
+  var group = document.querySelector('.nav-group');
+  if (group) {
+    var subBtn = group.querySelector('.sub-toggle');
+    var setSub = function (open) {
+      group.classList.toggle('open', open);
+      subBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    subBtn.addEventListener('click', function () { setSub(!group.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!group.contains(e.target)) setSub(false); });
+    group.addEventListener('focusout', function (e) { if (e.relatedTarget && !group.contains(e.relatedTarget)) setSub(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && group.classList.contains('open')) { setSub(false); subBtn.focus(); }
+    });
+  }
+
   // Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

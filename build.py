@@ -25,7 +25,7 @@ S = {
     "phone": "817.720.6060",
     "street": "804 S Blue Mound Rd",
     "city": "Saginaw", "state": "TX", "zip": "76131",
-    "sqft": "80,000",
+    "sqft": "56,000",
     "hours": "Mon–Fri 7:00 am – 3:30 pm",
     # Careers buttons go to the Indeed company page
     "indeed_url": "https://www.indeed.com/cmp/R2-Fabrication-1/jobs",
@@ -35,14 +35,20 @@ S = {
     "maps_embed": "https://maps.google.com/maps?q=804%20S%20Blue%20Mound%20Rd%2C%20Saginaw%2C%20TX%2076131&z=14&output=embed",
 }
 
+# (page, label) or (page, label, [sub-pages])
 NAV = [
-    ("fabrication-hvac.html", "Sheet Metal"),
-    ("fabrication-misc.html", "Industrial"),
+    ("manufacturing.html", "Manufacturing", [
+        ("fabrication-hvac.html", "HVAC Ductwork"),
+        ("general-fabrication.html", "General Fabrication"),
+        ("fabrication-misc.html", "Industrial"),
+        ("strut-channel.html", "Strut Channel"),
+        ("equipment.html", "Shop & Equipment"),
+    ]),
     ("installation-services.html", "Installation"),
-    ("equipment.html", "Shop & Equipment"),
     ("about.html", "About"),
     ("careers.html", "Careers"),
 ]
+MFG_CRUMB = '<a href="manufacturing.html">Manufacturing</a> / '
 
 def e(s): return html.escape(s, quote=True)
 
@@ -62,6 +68,18 @@ ICONS = {
     "tool": '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8 2.3 2.3a4 4 0 0 0 2.4 2z"/></svg>',
     "pin": '<svg viewBox="0 0 24 24"><path d="M12 22s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>',
 }
+
+def nav_item(item, filename):
+    href, label = item[0], e(item[1])
+    cur = CUR if href == filename else ""
+    if len(item) == 2:
+        return f'<a href="{href}"{cur}>{label}</a>'
+    subs = item[2]
+    inside = ' class="in-section"' if filename in [h for h, _ in subs] else ""
+    links = "".join(nav_item(sub, filename) for sub in subs)
+    return (f'<div class="nav-group"><a href="{href}"{cur}{inside}>{label}</a>'
+            f'<button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-nav" aria-label="Show {label} pages"></button>'
+            f'<div class="sub-nav" id="sub-nav">{links}</div></div>')
 
 def feature(icon, title, text):
     return f'<div class="feature"><div class="ico">{ICONS[icon]}</div><div><h3>{title}</h3><p>{text}</p></div></div>'
@@ -100,8 +118,7 @@ def page_hero(eyebrow, title, lead, crumb, img=None, buttons=""):
 
 def layout(filename, title, description, body, schema=True):
     addr_line = f'{S["street"]}, {S["city"]}, {S["state"]} {S["zip"]}'
-    nav_html = "\n".join(
-        f'<a href="{href}"{CUR if href == filename else ""}>{label}</a>' for href, label in NAV)
+    nav_html = "\n".join(nav_item(item, filename) for item in NAV)
     phone_top = f'<a href="tel:{TEL}">{S["phone"]}</a>' if S["phone"] else ""
     phone_foot = f'<li><a href="tel:{TEL}">{S["phone"]}</a></li>' if S["phone"] else ""
     hours_foot = f'<li>{S["hours"]}</li>' if S["hours"] else ""
@@ -113,7 +130,7 @@ def layout(filename, title, description, body, schema=True):
 "url":"{S["site_url"]}","email":"{S["email"]}",{('"telephone":"' + S["phone"] + '",') if S["phone"] else ""}
 "image":"{S["site_url"]}/images/hero.jpg","logo":"{S["site_url"]}/images/r2-logo.png",
 "address":{{"@type":"PostalAddress","streetAddress":"{S["street"]}","addressLocality":"{S["city"]}","addressRegion":"{S["state"]}","postalCode":"{S["zip"]}","addressCountry":"US"}},
-"areaServed":"Dallas–Fort Worth, Texas","description":"HVAC ductwork fabrication, industrial metal fabrication, and commercial HVAC installation."}}
+"areaServed":"Dallas–Fort Worth, Texas","description":"Sheet metal manufacturer: HVAC ductwork, general fabrication, industrial fabrication, and strut channel. Ductwork installation for mechanical contractors."}}
 </script>'''
     return f'''<!doctype html>
 <html lang="en">
@@ -151,7 +168,7 @@ def layout(filename, title, description, body, schema=True):
   <div class="container">
     <a class="brand" href="index.html" aria-label="{S["brand"]} home">
       <img src="images/r2-logo.png" alt="" width="46" height="46">
-      <span><span class="wordmark">TEAM <span>R2</span></span><span class="sub">Fabrication &amp; Installation</span></span>
+      <span><span class="wordmark">TEAM <span>R2</span></span><span class="sub">Sheet Metal Manufacturing</span></span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
@@ -168,15 +185,17 @@ def layout(filename, title, description, body, schema=True):
     <div class="foot-grid">
       <div>
         <div class="foot-brand"><img src="images/r2-logo.png" alt="" width="44" height="44"><span class="wordmark">TEAM <span>R2</span></span></div>
-        <p>{S["brand"]} fabricates HVAC ductwork and industrial metal work, and installs commercial HVAC systems, from our {S["sqft"]} sq. ft. shop in North Fort Worth.</p>
+        <p>{S["brand"]} manufactures HVAC ductwork, general sheet metal items, industrial fabrication, and strut channel in our {S["sqft"]} sq. ft. shop in North Fort Worth.</p>
       </div>
       <div>
         <h4>What we do</h4>
         <ul>
-          <li><a href="fabrication-hvac.html">Sheet metal &amp; HVAC duct</a></li>
-          <li><a href="fabrication-misc.html">Industrial fabrication</a></li>
-          <li><a href="installation-services.html">Installation</a></li>
+          <li><a href="fabrication-hvac.html">HVAC ductwork</a></li>
+          <li><a href="general-fabrication.html">General fabrication</a></li>
+          <li><a href="fabrication-misc.html">Industrial</a></li>
+          <li><a href="strut-channel.html">Strut channel</a></li>
           <li><a href="equipment.html">Shop &amp; equipment</a></li>
+          <li><a href="installation-services.html">Installation</a></li>
         </ul>
       </div>
       <div>
@@ -220,18 +239,18 @@ PAGES = {}
 # ---------------------------------------------------------------------------
 # HOME
 # ---------------------------------------------------------------------------
-PAGES["index.html"] = ("Team R2 | HVAC Ductwork Fabrication & Installation | Fort Worth, TX",
-"Team R2 fabricates HVAC ductwork and industrial metal work and installs commercial HVAC systems for general and mechanical contractors across Dallas–Fort Worth.",
+PAGES["index.html"] = ("Team R2 | HVAC Ductwork & Sheet Metal Manufacturer | Fort Worth, TX",
+"Team R2 manufactures HVAC ductwork, general sheet metal items, industrial fabrication, and strut channel for mechanical contractors across Dallas–Fort Worth, with ductwork installation available.",
 f'''
 <section class="hero">
   <div class="hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">Saginaw · North Fort Worth, TX</span>
-      <h1>HVAC ductwork, fabricated and installed <em>by people who’ve done the job.</em></h1>
-      <p class="lead">Team R2 builds rectangular, spiral, and oval duct, industrial metal work, and specialty items for general and mechanical contractors across Dallas–Fort Worth, and our own crews can install it.</p>
+      <h1>Ductwork and sheet metal, manufactured <em>by people who’ve done the job.</em></h1>
+      <p class="lead">Team R2 is a sheet metal manufacturer serving mechanical contractors across Dallas–Fort Worth. We build HVAC ductwork, general fabrication, and industrial work, and we can install ductwork for contractors who don’t install their own.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="contact.html">Request a Bid</a>
-        <a class="btn btn-outline" href="fabrication-hvac.html">See what we build</a>
+        <a class="btn btn-outline" href="manufacturing.html">See what we build</a>
       </div>
     </div>
     <div class="hero-media">
@@ -244,8 +263,8 @@ f'''
 <section class="proof" aria-label="At a glance">
   <div class="container">
     <div class="stat"><div class="num">{S["sqft"]}</div><div class="label">sq. ft. shop in North Fort Worth</div></div>
-    <div class="stat"><div class="num">3</div><div class="label">divisions: ductwork, industrial, installation</div></div>
-    <div class="stat"><div class="num">5</div><div class="label">metals: galvanized, carbon, stainless, aluminum, copper</div></div>
+    <div class="stat"><div class="num">4</div><div class="label">product lines: ductwork, general, industrial, strut</div></div>
+    <div class="stat"><div class="num">5</div><div class="label">metals: galvanized, Paintgrip, stainless, black iron, aluminum</div></div>
     <div class="stat"><div class="num">1/4″</div><div class="label">plate capacity for industrial work</div></div>
   </div>
 </section>
@@ -253,43 +272,14 @@ f'''
 <section>
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Who we work with</span>
-      <h2>One shop for the contractors who build DFW.</h2>
-      <p class="lead">Buy fabrication only, or hand us fabrication and installation together.</p>
+      <span class="eyebrow">What we manufacture</span>
+      <h2>From a single fitting to a full building’s duct.</h2>
     </div>
-    <div class="grid g3">
-      <div class="card audience">
-        <span class="tag">Mechanical contractors</span>
-        <h3>Fabrication for your crews</h3>
-        <ul>
-          <li>Custom duct built to your drawings</li>
-          <li>Rectangular, spiral, flat oval, snap lock</li>
-          <li>No minimum order</li>
-        </ul>
-        <a class="more" href="fabrication-hvac.html">Sheet metal capabilities</a>
-      </div>
-      <div class="card audience dark">
-        <span class="tag">General contractors</span>
-        <h3>Fabrication + installation</h3>
-        <ul>
-          <li>We build and install our own duct</li>
-          <li>From two-day jobs to multi-month projects</li>
-          <li>Shop fabricates on demand for active jobs</li>
-          <li>Crews led by experienced foremen</li>
-        </ul>
-        <a class="more" href="installation-services.html">Installation services</a>
-      </div>
-      <div class="card audience">
-        <span class="tag">Industrial &amp; owners</span>
-        <h3>Specialty and industrial builds</h3>
-        <ul>
-          <li>Dust collector duct, fume and grease exhaust</li>
-          <li>Platforms, stairs, ladders, handrails</li>
-          <li>Housings, hoppers, cyclones, ovens</li>
-          <li>Built from drawings, a sample, or site measurements</li>
-        </ul>
-        <a class="more" href="fabrication-misc.html">Industrial fabrication</a>
-      </div>
+    <div class="grid g4">
+      <a class="card" href="fabrication-hvac.html"><div class="card-img"><img src="images/thumb/15.jpg" alt="Rectangular duct sections being assembled" loading="lazy"></div><div class="card-body"><h3>HVAC ductwork</h3><p>Rectangular, spiral round, flat oval, and welded duct in any size.</p><span class="more">Details</span></div></a>
+      <a class="card" href="general-fabrication.html"><div class="card-img"><img src="images/thumb/51.jpg" alt="Fabricated sheet metal panel" loading="lazy"></div><div class="card-body"><h3>General fabrication</h3><p>Drain pans, roof curbs, equipment rails, saddles, hangers, sleeves, and more.</p><span class="more">Details</span></div></a>
+      <a class="card" href="fabrication-misc.html"><div class="card-img"><img src="images/thumb/01.jpg" alt="Custom stainless steel housing" loading="lazy"></div><div class="card-body"><h3>Industrial</h3><p>Welded plate work, dust collection duct, platforms, and custom builds.</p><span class="more">Details</span></div></a>
+      <a class="card" href="strut-channel.html"><div class="card-img"><img src="images/thumb/34.jpg" alt="Coils of galvanized steel on the shop floor" loading="lazy"></div><div class="card-body"><h3>Strut channel</h3><p>1-5/8″ pre-galvanized strut in 12 and 14 gauge.</p><span class="more">Details</span></div></a>
     </div>
   </div>
 </section>
@@ -297,14 +287,33 @@ f'''
 <section class="section-alt">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">What we build</span>
-      <h2>From a single fitting to a full building’s duct.</h2>
+      <span class="eyebrow">Who we work with</span>
+      <h2>Two ways to work with R2.</h2>
+      <p class="lead">Buy the material for your own crews, or have us install the ductwork too.</p>
     </div>
-    <div class="grid g4">
-      <a class="card" href="fabrication-hvac.html"><div class="card-img"><img src="images/thumb/15.jpg" alt="Rectangular duct sections being assembled" loading="lazy"></div><div class="card-body"><h3>Rectangular duct</h3><p>Custom duct and fittings in any gauge, built to order.</p><span class="more">Details</span></div></a>
-      <a class="card" href="fabrication-hvac.html"><div class="card-img"><img src="images/thumb/41.jpg" alt="Spiral pipe machine" loading="lazy"></div><div class="card-body"><h3>Spiral &amp; flat oval</h3><p>Spiral pipe from two in-house spiral machines, flat oval, fittings, and long seam welded pipe.</p><span class="more">Details</span></div></a>
-      <a class="card" href="fabrication-misc.html"><div class="card-img"><img src="images/thumb/01.jpg" alt="Custom stainless steel housing" loading="lazy"></div><div class="card-body"><h3>Industrial &amp; exhaust</h3><p>Grease duct, fume exhaust, housings, and ironwork up to 1/4″ plate.</p><span class="more">Details</span></div></a>
-      <a class="card" href="installation-services.html"><div class="card-img"><img src="images/thumb/56.jpg" alt="Installed spiral duct in a commercial building" loading="lazy"></div><div class="card-body"><h3>Installation</h3><p>Commercial installs backed by our own shop.</p><span class="more">Details</span></div></a>
+    <div class="grid g2">
+      <div class="card audience">
+        <span class="tag">You install your own work</span>
+        <h3>We manufacture, your crews install</h3>
+        <ul>
+          <li>Duct and fittings built to your drawings</li>
+          <li>General fabrication, industrial work, and strut from the same shop</li>
+          <li>No minimum order</li>
+          <li>Delivered to your job or picked up in Saginaw</li>
+        </ul>
+        <a class="more" href="manufacturing.html">Manufacturing</a>
+      </div>
+      <div class="card audience dark">
+        <span class="tag">You don’t install your own duct</span>
+        <h3>We manufacture and install</h3>
+        <ul>
+          <li>One source for the duct and the crew</li>
+          <li>From two-day jobs to multi-month projects</li>
+          <li>Our shop builds on demand for active jobs</li>
+          <li>Crews led by experienced foremen</li>
+        </ul>
+        <a class="more" href="installation-services.html">Installation</a>
+      </div>
     </div>
   </div>
 </section>
@@ -317,7 +326,7 @@ f'''
       <h2>A shop run by metal workers.</h2>
       <p class="lead">Our people have worked this trade as installers, shop hands, foremen, and managers. We know what your job needs before you have to ask.</p>
       <div class="grid" style="gap:22px;margin-top:26px">
-        {feature("clock", "Fast turnaround", "Fabrication and installation are under one roof, so we can build for active jobs without waiting on outside suppliers.")}
+        {feature("clock", "Fast turnaround", "Our own coil line, cutting tables, and spiral machines keep your order moving.")}
         {feature("box", "Any quantity", "One fitting or a full building’s duct, with no minimum order.")}
         {feature("ruler", "Specialty builds", "We can build from drawings, copy an existing part, or measure on site. We take on work other shops turn down.")}
       </div>
@@ -329,14 +338,14 @@ f'''
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">How it works</span>
-      <h2>From drawings to installed duct</h2>
+      <h2>From drawings to your job site</h2>
     </div>
     <ol class="steps">
       <li><h3>Send the scope</h3><p>Drawings, specs, a sketch, or a sample part.</p></li>
       <li><h3>Bid &amp; review</h3><p>We price the job and confirm lead time with you.</p></li>
-      <li><h3>Fabricate</h3><p>Built in our shop from galvanized, stainless, aluminum, carbon steel, or copper.</p></li>
+      <li><h3>Fabricate</h3><p>Built in our shop from galvanized, Paintgrip, stainless, black iron, or aluminum.</p></li>
       <li><h3>Deliver or pick up</h3><p>We deliver to the job, or you pick up at our Saginaw shop.</p></li>
-      <li><h3>Install</h3><p>Our crews can install it, or yours can.</p></li>
+      <li><h3>Install</h3><p>Your crews install the duct, or ours can.</p></li>
     </ol>
   </div>
 </section>
@@ -354,28 +363,180 @@ f'''
 ''')
 
 # ---------------------------------------------------------------------------
-# HVAC DUCTWORK
+# MANUFACTURING (overview). Manufacturing pages never mention installation; that belongs on the Installation page.
 # ---------------------------------------------------------------------------
-PAGES["fabrication-hvac.html"] = ("Sheet Metal & HVAC Duct Fabrication | Rectangular, Spiral & Oval | Team R2",
-"Custom rectangular duct, spiral and flat oval pipe and fittings, snap lock, and angle rings, fabricated in Fort Worth in any quantity.",
-page_hero("HVAC ductwork", "Sheet metal fabrication",
-  f"Our {S['sqft']} sq. ft. shop in North Fort Worth builds custom HVAC duct in any quantity.",
-  "Sheet Metal", img="13",
+PAGES["manufacturing.html"] = ("Sheet Metal Manufacturing | Ductwork, General & Industrial Fabrication | Team R2",
+"Team R2 manufactures HVAC ductwork, general sheet metal items, industrial fabrication, and strut channel in Saginaw / North Fort Worth, Texas.",
+page_hero("Manufacturing", "What we manufacture",
+  f"HVAC ductwork, general fabrication, industrial work, and strut channel, built in our {S['sqft']} sq. ft. shop in North Fort Worth.",
+  "Manufacturing", img="31",
   buttons='<div class="btn-row"><a class="btn btn-primary" href="contact.html">Request a Bid</a></div>')
 + f'''
 <section>
   <div class="container">
+    <div class="grid g4">
+      <a class="card" href="fabrication-hvac.html"><div class="card-img"><img src="images/thumb/15.jpg" alt="Rectangular duct sections being assembled" loading="lazy"></div><div class="card-body"><h3>HVAC ductwork</h3><p>Rectangular, spiral round, flat oval, and welded duct in any size.</p><span class="more">Details</span></div></a>
+      <a class="card" href="general-fabrication.html"><div class="card-img"><img src="images/thumb/51.jpg" alt="Fabricated sheet metal panel" loading="lazy"></div><div class="card-body"><h3>General fabrication</h3><p>Drain pans, roof curbs, equipment rails, saddles, hangers, sleeves, and more.</p><span class="more">Details</span></div></a>
+      <a class="card" href="fabrication-misc.html"><div class="card-img"><img src="images/thumb/01.jpg" alt="Custom stainless steel housing" loading="lazy"></div><div class="card-body"><h3>Industrial</h3><p>Welded plate work, dust collection duct, platforms, and custom builds.</p><span class="more">Details</span></div></a>
+      <a class="card" href="strut-channel.html"><div class="card-img"><img src="images/thumb/34.jpg" alt="Coils of galvanized steel on the shop floor" loading="lazy"></div><div class="card-body"><h3>Strut channel</h3><p>1-5/8″ pre-galvanized strut in 12 and 14 gauge.</p><span class="more">Details</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">The shop</span>
+      <h2>Cut, formed, and welded in-house.</h2>
+      <p>We run a coil line, CNC plasma and laser tables, spiral and flat oval machines, press brakes, and welding stations under one roof.</p>
+      <ul class="checklist">
+        <li>One fitting or a full building’s duct, with no minimum order</li>
+        <li>Built from drawings, a sample part, or site measurements</li>
+        <li>Capacity to 1/4″ plate</li>
+        <li>Delivery, or pickup at our Saginaw shop</li>
+      </ul>
+      <a class="btn btn-outline" href="equipment.html">See the shop and equipment</a>
+    </div>
+    <div class="split-img"><img src="images/full/32.jpg" alt="R2 fabricator running the duct coil line" loading="lazy"></div>
+  </div>
+</section>
+{cta_band()}
+''')
+
+# ---------------------------------------------------------------------------
+# GENERAL FABRICATION
+# ---------------------------------------------------------------------------
+PAGES["general-fabrication.html"] = ("General Sheet Metal Fabrication | Drain Pans, Roof Curbs & More | Team R2",
+"Custom drain pans, roof curbs, equipment rails, pipe and duct saddles, hangers, sleeves, housings, and filter racks, fabricated in Fort Worth in any quantity.",
+page_hero("General fabrication", "General fabrication",
+  "The sheet metal items a job needs besides the duct, made to your sizes in any quantity.",
+  MFG_CRUMB + "General Fabrication", img="30",
+  buttons='<div class="btn-row"><a class="btn btn-primary" href="contact.html?type=genfab">Request a Bid</a></div>')
++ f'''
+<section>
+  <div class="container">
+    <div class="grid g2">
       <div class="panel">
-        <h3>Custom fabricated to order</h3>
+        <h3>Job site items</h3>
         <ul class="checklist cols-2">
+          <li>Drain pans</li>
+          <li>Roof curbs</li>
+          <li>Equipment rails</li>
+          <li>Saddles</li>
+          <li>Hangers</li>
+          <li>Sleeves</li>
+          <li>Braces and supports</li>
+          <li>Roof adaptors</li>
+          <li>Platform covers</li>
+          <li>Burglar bars</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Specialty items</h3>
+        <ul class="checklist cols-2">
+          <li>Housings</li>
+          <li>Stainless steel filter racks</li>
+          <li>Sound attenuators</li>
+          <li>Battery racks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Made to order</span>
+      <h2>Don’t see it on the list?</h2>
+      <p class="lead">If it’s made from sheet metal, ask us.</p>
+      <div class="grid" style="gap:20px;margin-top:22px">
+        {feature("ruler", "Built from drawings", "Send your drawings or specs and we’ll build to them.")}
+        {feature("layers", "Copied from a sample", "Bring an existing part and we’ll reproduce it.")}
+        {feature("box", "Any quantity", "One piece or a full run, with no minimum order.")}
+      </div>
+    </div>
+    <div class="split-img"><img src="images/full/51.jpg" alt="Fabricated sheet metal panel with latches" loading="lazy"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Gallery</span><h2>General fabrication</h2></div>
+    {gallery([("51","Fabricated panel"),("53","Custom formed collar"),("17","Round galvanized part"),("45","Curved panel"),("24","Stainless filter housing"),("48","Fan array enclosure"),("55","Bolted access panel"),("61","Press brake")])}
+  </div>
+</section>
+{cta_band("Need something made?", "Send a sketch, a drawing, or a sample part.", "Request a Bid", "contact.html?type=genfab")}
+''')
+
+# ---------------------------------------------------------------------------
+# STRUT CHANNEL ("Unistrut" is another company's brand name; do not use it here)
+# ---------------------------------------------------------------------------
+PAGES["strut-channel.html"] = ("Strut Channel Manufacturer | 1-5/8 in., 12 & 14 Gauge | Team R2",
+"Team R2 manufactures 1-5/8 inch pre-galvanized strut channel in 12 and 14 gauge in Saginaw / North Fort Worth, Texas.",
+page_hero("Strut channel", "Strut channel",
+  "1-5/8″ pre-galvanized strut channel in 12 and 14 gauge, manufactured by R2.",
+  MFG_CRUMB + "Strut Channel", img="34",
+  buttons='<div class="btn-row"><a class="btn btn-primary" href="contact.html?type=strut">Request a price</a></div>')
++ '''
+<section>
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">What we make</span><h2>Two gauges, one profile</h2>
+      <p class="lead">Tell us the gauge, length, and quantity you need, and we’ll price it with the rest of your order.</p></div>
+    <div class="table-wrap">
+    <table class="equip">
+      <thead><tr><th>Size</th><th>Gauge</th><th>Finish</th></tr></thead>
+      <tbody>
+        <tr><td>1-5/8″</td><td>12 gauge</td><td>Pre-galvanized</td></tr>
+        <tr><td>1-5/8″</td><td>14 gauge</td><td>Pre-galvanized</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+''' + cta_band("Need strut for your next job?", "Send us the gauge, lengths, and quantity.", "Request a price", "contact.html?type=strut"))
+
+# ---------------------------------------------------------------------------
+# HVAC DUCTWORK
+# ---------------------------------------------------------------------------
+PAGES["fabrication-hvac.html"] = ("HVAC Ductwork Fabrication | Rectangular, Spiral, Oval & Welded | Team R2",
+"Rectangular, spiral round, flat oval, and welded duct and fittings in any size, including grease, flue, and fume exhaust, fabricated in Fort Worth.",
+page_hero("HVAC ductwork", "HVAC ductwork",
+  f"Our {S['sqft']} sq. ft. shop in North Fort Worth builds custom HVAC duct in any size and any quantity.",
+  MFG_CRUMB + "HVAC Ductwork", img="13",
+  buttons='<div class="btn-row"><a class="btn btn-primary" href="contact.html">Request a Bid</a></div>')
++ f'''
+<section>
+  <div class="container">
+    <div class="grid g2">
+      <div class="panel">
+        <h3>Duct, fabricated to order</h3>
+        <ul class="checklist">
           <li>Rectangular duct and fittings</li>
-          <li>Spiral pipe and fittings</li>
+          <li>Spiral round pipe and fittings, 4″ to 108″</li>
           <li>Flat oval spiral pipe and fittings</li>
+          <li>Double wall and insulated round, oval, and rectangular duct</li>
           <li>Long seam welded pipe</li>
+          <li>Grease duct and flue</li>
+          <li>Fume and lab exhaust duct</li>
+          <li>Perforated and PVC-coated duct</li>
           <li>Snap lock pipe and fittings</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Fittings and accessories</h3>
+        <ul class="checklist">
+          <li>Collars, spin-ins, conical taps, and saddle taps</li>
+          <li>Volume dampers and blast gates</li>
+          <li>Turning vanes</li>
+          <li>Flexible canvas connections</li>
+          <li>End plugs and couplings</li>
+          <li>TDC corners and clips</li>
+          <li>S-locks, slips, and drives</li>
           <li>Angle rings</li>
         </ul>
       </div>
+    </div>
   </div>
 </section>
 
@@ -384,17 +545,37 @@ page_hero("HVAC ductwork", "Sheet metal fabrication",
     <div>
       <span class="eyebrow">Materials</span>
       <h2>The metal your spec calls for.</h2>
-      <p>We build HVAC and exhaust duct from any of these metals, in the gauge your project requires.</p>
-      <ul class="pill-list" style="margin-top:20px">
-        <li>Galvanized steel</li><li>Carbon steel</li><li>Stainless steel</li><li>Aluminum</li><li>Copper</li>
-      </ul>
-      <!-- IDEA: add gauge/size ranges per product once confirmed (e.g. rectangular 26–10 ga, spiral diameter range) -->
+      <p>We build HVAC and exhaust duct in any size, in the gauge your project requires.</p>
+      <div class="table-wrap">
+      <table class="equip">
+        <thead><tr><th>Metal</th><th>Gauge</th></tr></thead>
+        <tbody>
+          <tr><td>Galvanized steel</td><td>26 to 10 gauge</td></tr>
+          <tr><td>Paintgrip / paintlock (galvanneal)</td><td>Any gauge</td></tr>
+          <tr><td>Stainless steel</td><td>Any gauge</td></tr>
+          <tr><td>Black iron</td><td>Any gauge</td></tr>
+          <tr><td>Aluminum</td><td>Any gauge</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:16px">Spiral pipe is available up to 16 gauge.</p>
     </div>
     <div class="split-img"><img src="images/full/34.jpg" alt="Coils of sheet metal staged on the shop floor" loading="lazy"></div>
   </div>
 </section>
 
 <section>
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Before it ships</span><h2>Drawings and prefabrication</h2></div>
+    <div class="grid g3">
+      {feature("ruler", "Shop drawings", "We can provide shop and submittal drawings for your fabrication order.")}
+      {feature("layers", "Takeoff", "Send the plans and we’ll take off the duct for your bid.")}
+      {feature("box", "Prefabricated sections", "Order duct in prefabricated sections with the taps already on.")}
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
   <div class="container split flip">
     <div>
       <span class="eyebrow">Bid faster</span>
@@ -405,7 +586,6 @@ page_hero("HVAC ductwork", "Sheet metal fabrication",
         <li>Duct types and materials (galvanized, stainless, etc.)</li>
         <li>Pressure class or construction requirements, if specified</li>
         <li>Bid due date and when you need material on site</li>
-        <li>Fabrication only, or fabrication and installation</li>
       </ul>
       <a class="btn btn-primary" href="contact.html">Start a bid request</a>
     </div>
@@ -413,7 +593,7 @@ page_hero("HVAC ductwork", "Sheet metal fabrication",
   </div>
 </section>
 
-<section class="section-alt">
+<section>
   <div class="container">
     <div class="section-head"><span class="eyebrow">Gallery</span><h2>Inside the shop</h2></div>
     {gallery([("01","Stainless housing with access doors"),("09","Duct fabrication area"),("12","Ironworker"),("14","Transition plenum"),("15","Duct assembly"),("16","Fabricated plenum"),("17","Round fitting"),("20","Rectangular-to-round transition"),("25","Duct with test port"),("27","Fabricator at machine"),("28","Roll forming line"),("31","Shop interior"),("33","Coil racks"),("36","Duct roller line"),("45","Curved duct panel"),("53","Custom transition fitting")])}
@@ -425,11 +605,11 @@ page_hero("HVAC ductwork", "Sheet metal fabrication",
 # ---------------------------------------------------------------------------
 # INDUSTRIAL
 # ---------------------------------------------------------------------------
-PAGES["fabrication-misc.html"] = ("Industrial Metal Fabrication | Exhaust, Ironwork & Specialty Builds | Team R2",
-"Industrial fabrication up to 1/4 inch plate: dust collector duct, fume and grease exhaust, platforms, handrails, housings, hoppers, cyclones, and ovens.",
-page_hero("Industrial division", "Industrial fabrication",
-  "Structural ironwork, exhaust and ventilation systems, and custom specialty builds up to 1/4″ plate. We take the jobs other shops turn away.",
-  "Industrial", img="30",
+PAGES["fabrication-misc.html"] = ("Industrial Metal Fabrication | Welded Plate, Ironwork & Custom Builds | Team R2",
+"Custom industrial fabrication with capacity to 1/4 inch plate: welded plate work, dust collector duct, platforms, handrails, hoppers, cyclones, and ovens.",
+page_hero("Industrial", "Industrial fabrication",
+  "Custom fabrication for the gas industry and other industrial customers, with capacity to 1/4″ plate. We take the jobs other shops turn away.",
+  MFG_CRUMB + "Industrial", img="30",
   buttons='<div class="btn-row"><a class="btn btn-primary" href="contact.html?type=industrial">Talk to us about a build</a></div>')
 + f'''
 <section>
@@ -438,27 +618,21 @@ page_hero("Industrial division", "Industrial fabrication",
       <div class="panel">
         <h3>Industrial capabilities</h3>
         <ul class="checklist">
-          <li>Working capacity to 1/4″ plate</li>
+          <li>Welded plate work, with capacity to 1/4″</li>
           <li>Ironwork: structural angles, channels, and beams</li>
           <li>Ladders, stairs, platforms, and handrails</li>
           <li>Duct and connections for dust collectors</li>
-          <li>Fume exhaust systems</li>
-          <li>HEPA air cleaners</li>
-          <li>Grease duct systems</li>
         </ul>
+        <p>Need heavier plate? Ask us. We can supply that too.</p>
       </div>
       <div class="panel">
-        <h3>Specialty items</h3>
-        <ul class="checklist cols-2">
-          <li>Sound attenuators</li>
-          <li>Braces and supports</li>
-          <li>Housings</li>
-          <li>Ovens (up to 6′ H × 8′ W × 30′ L)</li>
-          <li>Battery racks</li>
-          <li>Stainless steel filter racks</li>
-          <li>Cage ladders</li>
-          <li>Platforms and handrails</li>
+        <h3>Custom builds</h3>
+        <ul class="checklist">
           <li>Hoppers and cyclones</li>
+          <li>Ovens (up to 6′ H × 8′ W × 30′ L)</li>
+          <li>Cage ladders</li>
+          <li>HEPA air cleaners</li>
+          <li>Large housings and enclosures</li>
         </ul>
       </div>
     </div>
@@ -484,7 +658,7 @@ page_hero("Industrial division", "Industrial fabrication",
 <section>
   <div class="container">
     <div class="section-head"><span class="eyebrow">Gallery</span><h2>Industrial work</h2></div>
-    {gallery([("30","Industrial fabrication bay"),("22","Housing with fan array"),("24","Stainless filter housing"),("35","Air cleaner enclosure"),("37","Rooftop equipment housing"),("38","Large-diameter ring"),("46","Stainless housing interior"),("47","Fan housing"),("48","Fan array enclosure"),("51","Fabricated panel"),("52","Steel framing"),("54","Custom steel enclosure"),("55","Bolted access panel"),("58","Steel frame assembly"),("59","Painted platform frame"),("43","Duct and structural steel")])}
+    {gallery([("01","Stainless housing with access doors"),("30","Industrial fabrication bay"),("22","Housing with fan array"),("24","Stainless filter housing"),("35","Air cleaner enclosure"),("37","Rooftop equipment housing"),("38","Large-diameter ring"),("46","Stainless housing interior"),("47","Fan housing"),("48","Fan array enclosure"),("51","Fabricated panel"),("52","Steel framing"),("54","Custom steel enclosure"),("55","Bolted access panel"),("58","Steel frame assembly"),("59","Painted platform frame")])}
   </div>
 </section>
 {cta_band("Let’s solve your fabrication problem.", "No minimum order. Built to your spec. Fast turnaround.", "Talk to Us", "contact.html?type=industrial")}
@@ -493,10 +667,10 @@ page_hero("Industrial division", "Industrial fabrication",
 # ---------------------------------------------------------------------------
 # INSTALLATION
 # ---------------------------------------------------------------------------
-PAGES["installation-services.html"] = ("Commercial HVAC Duct Installation | Dallas–Fort Worth | Team R2",
-"Commercial HVAC ductwork installation across DFW, backed by R2's own fabrication shop. From two-day jobs to multi-month projects.",
-page_hero("Installation division", "Commercial installation",
-  "From a two-day job to a multi-month commercial build-out, our own shop builds the duct and our own crews install it.",
+PAGES["installation-services.html"] = ("Ductwork Installation for Mechanical Contractors | Dallas–Fort Worth | Team R2",
+"Ductwork installation for mechanical contractors across DFW, backed by R2's own shop. From two-day jobs to multi-month projects.",
+page_hero("Installation", "Ductwork installation",
+  "For mechanical contractors who don’t install their own duct. Our shop builds it and our crews install it.",
   "Installation", img="10",
   buttons='<div class="btn-row"><a class="btn btn-primary" href="contact.html?type=install">Request an install bid</a></div>')
 + f'''
@@ -505,9 +679,12 @@ page_hero("Installation division", "Commercial installation",
     <div class="section-head"><span class="eyebrow">The R2 advantage</span><h2>Installation backed by our own shop</h2>
       <p class="lead">We run the shop and the install crew, so we control the schedule from start to finish and never wait on an outside supplier.</p></div>
     <div class="grid g3">
+      {feature("box", "One source", "The duct and the crew come from the same company, so you have one call to make.")}
       {feature("bolt", "Faster lead times", "Our shop builds on demand for our active install jobs, so you get material sooner.")}
-      {feature("layers", "Projects big and small", "Two days of work or a months-long commercial project get the same experience and urgency.")}
+      {feature("truck", "Projects big and small", "Two days of work or a months-long commercial project get the same experience and urgency.")}
       {feature("users", "Experienced crews", "Our installers, foremen, and managers have worked every part of this trade.")}
+      {feature("layers", "BIM coordination", "On jobs we install, we coordinate the ductwork model with the other trades and provide the submittal drawings.")}
+      {feature("tool", "Prefabricated in our shop", "Sections can leave our shop with the taps already on, so there is less to do in the field.")}
     </div>
   </div>
 </section>
@@ -532,7 +709,7 @@ page_hero("Installation division", "Commercial installation",
 <section>
   <div class="container">
     <div class="section-head"><span class="eyebrow">Gallery</span><h2>Installation projects</h2></div>
-    {gallery([("10","Installed duct and walkway"),("02","Service walkway with ductwork"),("08","Installed equipment housing"),("18","Duct run at ceiling"),("19","Installed grille"),("23","Spiral duct at ceiling"),("39","Exposed spiral duct"),("40","Spiral duct under roof trusses"),("43","Rectangular duct installation"),("49","Commercial project"),("50","Exposed round duct"),("56","Installed spiral duct"),("57","Mechanical room"),("60","Custom enclosure installed"),("61","Fabricator at press brake"),("26","Installed equipment")])}
+    {gallery([("02","Service walkway with ductwork"),("08","Installed equipment housing"),("18","Duct run at ceiling"),("19","Installed grille"),("23","Spiral duct at ceiling"),("39","Exposed spiral duct"),("40","Spiral duct under roof trusses"),("43","Rectangular duct installation"),("50","Exposed round duct"),("56","Installed spiral duct"),("57","Mechanical room"),("26","Installed equipment")])}
   </div>
 </section>
 {cta_band("Have an install project?", "Tell us the scope. We’ll help you plan it and build it faster than you expect.", "Get a Quote", "contact.html?type=install")}
@@ -545,7 +722,7 @@ PAGES["equipment.html"] = ("Shop & Equipment | Team R2 | Saginaw, TX",
 f"Inside R2's {S['sqft']} sq. ft. fabrication shop in North Fort Worth: coil line, CNC plasma and laser cutting, two spiral machines, shears, press brakes, and more.",
 page_hero("Shop & equipment", "Our shop",
   f"{S['sqft']} sq. ft. in Saginaw, set up to build the full range of HVAC and industrial sheet metal.",
-  "Shop &amp; Equipment", img="31")
+  MFG_CRUMB + "Shop &amp; Equipment", img="31")
 + f'''
 <section>
   <div class="container">
@@ -598,9 +775,9 @@ page_hero("Shop & equipment", "Our shop",
 # ABOUT
 # ---------------------------------------------------------------------------
 PAGES["about.html"] = ("About Team R2 | Fort Worth, TX",
-"Team R2 supplies HVAC ductwork and industrial fabrication, with an install division behind it. Our team has worked every job in the trade.",
+"Team R2 is a sheet metal manufacturer in Saginaw, Texas, and installs ductwork for mechanical contractors. Our team has worked every job in the trade.",
 page_hero("About R2", "Built on decades in the trade.",
-  "Team R2 supplies HVAC ductwork and industrial fabrication, with an install division that backs it all up.",
+  "Team R2 is a manufacturer first: HVAC ductwork, general fabrication, and industrial work. We also install ductwork for mechanical contractors.",
   "About", img="36")
 + f'''
 <section>
@@ -622,7 +799,7 @@ page_hero("About R2", "Built on decades in the trade.",
     <div class="section-head"><span class="eyebrow">What you can expect</span><h2>How we work</h2></div>
     <div class="grid g2">
       {feature("users", "Trade experience at every level", "The people quoting and managing your job have done the work themselves.")}
-      {feature("clock", "Speed", "Our fabrication and installation work together, so lead times stay short.")}
+      {feature("clock", "Speed", "We cut, form, and weld in our own shop, so lead times stay short.")}
       {feature("box", "No minimums", "One fitting or a full building. We treat both the same.")}
       {feature("tool", "Specialty capability", "Drawings, samples, or site measurements, we can build it.")}
     </div>
@@ -687,7 +864,7 @@ page_hero("Careers", "Build with R2.",
 # CONTACT / QUOTE
 # ---------------------------------------------------------------------------
 PAGES["contact.html"] = ("Request a Bid | Contact Team R2 | Saginaw, TX",
-"Request a bid for HVAC ductwork, industrial fabrication, or installation. Send your project details and drawings link to Team R2.",
+"Request a bid for HVAC ductwork, general fabrication, industrial fabrication, strut channel, or ductwork installation. Send your project details and drawings link to Team R2.",
 page_hero("Contact", "Request a bid",
   "Tell us about your project. The more detail you send, the faster we can price it. For quick questions, email us directly.",
   "Contact")
@@ -706,10 +883,12 @@ page_hero("Contact", "Request a bid",
           <div class="full">
             <label for="request_type">What can we help with? <span class="req">*</span></label>
             <select id="request_type" name="request_type" required>
-              <option data-key="fab" value="Bid request: ductwork fabrication">Bid request: ductwork fabrication</option>
-              <option data-key="fabinstall" value="Bid request: fabrication + installation">Bid request: fabrication + installation</option>
+              <option data-key="fab" value="Bid request: HVAC ductwork">Bid request: HVAC ductwork</option>
+              <option data-key="genfab" value="Bid request: general fabrication">Bid request: general fabrication</option>
+              <option data-key="industrial" value="Bid request: industrial fabrication">Bid request: industrial fabrication</option>
+              <option data-key="strut" value="Price request: strut channel">Price request: strut channel</option>
+              <option data-key="fabinstall" value="Bid request: ductwork + installation">Bid request: ductwork + installation</option>
               <option data-key="install" value="Installation only">Installation only</option>
-              <option data-key="industrial" value="Industrial / specialty fabrication">Industrial / specialty fabrication</option>
               <option data-key="pickup" value="Order for pickup">Order for pickup</option>
               <option data-key="general" value="General question">General question</option>
               <option data-key="careers" value="Careers question">Careers question</option>
@@ -745,9 +924,13 @@ page_hero("Contact", "Request a bid",
               <label><input type="checkbox" name="duct_types[]" value="Spiral round"> Spiral round</label>
               <label><input type="checkbox" name="duct_types[]" value="Flat oval"> Flat oval</label>
               <label><input type="checkbox" name="duct_types[]" value="Snap lock"> Snap lock</label>
+              <label><input type="checkbox" name="duct_types[]" value="Double wall / insulated"> Double wall / insulated</label>
+              <label><input type="checkbox" name="duct_types[]" value="Fittings and accessories"> Fittings and accessories</label>
               <label><input type="checkbox" name="duct_types[]" value="Welded / grease"> Welded / grease</label>
-              <label><input type="checkbox" name="duct_types[]" value="Industrial / exhaust"> Industrial / exhaust</label>
-              <label><input type="checkbox" name="duct_types[]" value="Specialty item"> Specialty item</label>
+              <label><input type="checkbox" name="duct_types[]" value="Flue / fume / lab exhaust"> Flue / fume / lab exhaust</label>
+              <label><input type="checkbox" name="duct_types[]" value="General fabrication"> General fabrication</label>
+              <label><input type="checkbox" name="duct_types[]" value="Industrial"> Industrial</label>
+              <label><input type="checkbox" name="duct_types[]" value="Strut channel"> Strut channel</label>
             </div>
           </fieldset>
           <fieldset class="full">
@@ -756,8 +939,8 @@ page_hero("Contact", "Request a bid",
               <label><input type="checkbox" name="materials[]" value="Galvanized"> Galvanized</label>
               <label><input type="checkbox" name="materials[]" value="Stainless"> Stainless</label>
               <label><input type="checkbox" name="materials[]" value="Aluminum"> Aluminum</label>
-              <label><input type="checkbox" name="materials[]" value="Carbon / black iron"> Carbon / black iron</label>
-              <label><input type="checkbox" name="materials[]" value="Copper"> Copper</label>
+              <label><input type="checkbox" name="materials[]" value="Black iron"> Black iron</label>
+              <label><input type="checkbox" name="materials[]" value="Paintgrip"> Paintgrip</label>
               <label><input type="checkbox" name="materials[]" value="Not sure"> Not sure</label>
             </div>
           </fieldset>

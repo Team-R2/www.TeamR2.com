@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request a Bid | Contact Team R2 | Saginaw, TX</title>
-<meta name="description" content="Request a bid for HVAC ductwork, industrial fabrication, or installation. Send your project details and drawings link to Team R2.">
+<meta name="description" content="Request a bid for HVAC ductwork, general fabrication, industrial fabrication, strut channel, or ductwork installation. Send your project details and drawings link to Team R2.">
 <link rel="canonical" href="https://www.teamr2.com/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Request a Bid | Contact Team R2 | Saginaw, TX">
-<meta property="og:description" content="Request a bid for HVAC ductwork, industrial fabrication, or installation. Send your project details and drawings link to Team R2.">
+<meta property="og:description" content="Request a bid for HVAC ductwork, general fabrication, industrial fabrication, strut channel, or ductwork installation. Send your project details and drawings link to Team R2.">
 <meta property="og:url" content="https://www.teamr2.com/contact.html">
 <meta property="og:image" content="https://www.teamr2.com/images/hero.jpg">
 <meta name="color-scheme" content="light dark">
@@ -34,14 +34,12 @@
   <div class="container">
     <a class="brand" href="index.html" aria-label="Team R2 home">
       <img src="images/r2-logo.png" alt="" width="46" height="46">
-      <span><span class="wordmark">TEAM <span>R2</span></span><span class="sub">Fabrication &amp; Installation</span></span>
+      <span><span class="wordmark">TEAM <span>R2</span></span><span class="sub">Sheet Metal Manufacturing</span></span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="fabrication-hvac.html">Sheet Metal</a>
-<a href="fabrication-misc.html">Industrial</a>
+      <div class="nav-group"><a href="manufacturing.html">Manufacturing</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-nav" aria-label="Show Manufacturing pages"></button><div class="sub-nav" id="sub-nav"><a href="fabrication-hvac.html">HVAC Ductwork</a><a href="general-fabrication.html">General Fabrication</a><a href="fabrication-misc.html">Industrial</a><a href="strut-channel.html">Strut Channel</a><a href="equipment.html">Shop &amp; Equipment</a></div></div>
 <a href="installation-services.html">Installation</a>
-<a href="equipment.html">Shop & Equipment</a>
 <a href="about.html">About</a>
 <a href="careers.html">Careers</a>
       <a class="btn btn-primary" href="contact.html" aria-current="page">Request a Bid</a>
@@ -74,10 +72,12 @@
           <div class="full">
             <label for="request_type">What can we help with? <span class="req">*</span></label>
             <select id="request_type" name="request_type" required>
-              <option data-key="fab" value="Bid request: ductwork fabrication">Bid request: ductwork fabrication</option>
-              <option data-key="fabinstall" value="Bid request: fabrication + installation">Bid request: fabrication + installation</option>
+              <option data-key="fab" value="Bid request: HVAC ductwork">Bid request: HVAC ductwork</option>
+              <option data-key="genfab" value="Bid request: general fabrication">Bid request: general fabrication</option>
+              <option data-key="industrial" value="Bid request: industrial fabrication">Bid request: industrial fabrication</option>
+              <option data-key="strut" value="Price request: strut channel">Price request: strut channel</option>
+              <option data-key="fabinstall" value="Bid request: ductwork + installation">Bid request: ductwork + installation</option>
               <option data-key="install" value="Installation only">Installation only</option>
-              <option data-key="industrial" value="Industrial / specialty fabrication">Industrial / specialty fabrication</option>
               <option data-key="pickup" value="Order for pickup">Order for pickup</option>
               <option data-key="general" value="General question">General question</option>
               <option data-key="careers" value="Careers question">Careers question</option>
@@ -113,9 +113,13 @@
               <label><input type="checkbox" name="duct_types[]" value="Spiral round"> Spiral round</label>
               <label><input type="checkbox" name="duct_types[]" value="Flat oval"> Flat oval</label>
               <label><input type="checkbox" name="duct_types[]" value="Snap lock"> Snap lock</label>
+              <label><input type="checkbox" name="duct_types[]" value="Double wall / insulated"> Double wall / insulated</label>
+              <label><input type="checkbox" name="duct_types[]" value="Fittings and accessories"> Fittings and accessories</label>
               <label><input type="checkbox" name="duct_types[]" value="Welded / grease"> Welded / grease</label>
-              <label><input type="checkbox" name="duct_types[]" value="Industrial / exhaust"> Industrial / exhaust</label>
-              <label><input type="checkbox" name="duct_types[]" value="Specialty item"> Specialty item</label>
+              <label><input type="checkbox" name="duct_types[]" value="Flue / fume / lab exhaust"> Flue / fume / lab exhaust</label>
+              <label><input type="checkbox" name="duct_types[]" value="General fabrication"> General fabrication</label>
+              <label><input type="checkbox" name="duct_types[]" value="Industrial"> Industrial</label>
+              <label><input type="checkbox" name="duct_types[]" value="Strut channel"> Strut channel</label>
             </div>
           </fieldset>
           <fieldset class="full">
@@ -124,8 +128,8 @@
               <label><input type="checkbox" name="materials[]" value="Galvanized"> Galvanized</label>
               <label><input type="checkbox" name="materials[]" value="Stainless"> Stainless</label>
               <label><input type="checkbox" name="materials[]" value="Aluminum"> Aluminum</label>
-              <label><input type="checkbox" name="materials[]" value="Carbon / black iron"> Carbon / black iron</label>
-              <label><input type="checkbox" name="materials[]" value="Copper"> Copper</label>
+              <label><input type="checkbox" name="materials[]" value="Black iron"> Black iron</label>
+              <label><input type="checkbox" name="materials[]" value="Paintgrip"> Paintgrip</label>
               <label><input type="checkbox" name="materials[]" value="Not sure"> Not sure</label>
             </div>
           </fieldset>
@@ -178,15 +182,17 @@
     <div class="foot-grid">
       <div>
         <div class="foot-brand"><img src="images/r2-logo.png" alt="" width="44" height="44"><span class="wordmark">TEAM <span>R2</span></span></div>
-        <p>Team R2 fabricates HVAC ductwork and industrial metal work, and installs commercial HVAC systems, from our 80,000 sq. ft. shop in North Fort Worth.</p>
+        <p>Team R2 manufactures HVAC ductwork, general sheet metal items, industrial fabrication, and strut channel in our 56,000 sq. ft. shop in North Fort Worth.</p>
       </div>
       <div>
         <h4>What we do</h4>
         <ul>
-          <li><a href="fabrication-hvac.html">Sheet metal &amp; HVAC duct</a></li>
-          <li><a href="fabrication-misc.html">Industrial fabrication</a></li>
-          <li><a href="installation-services.html">Installation</a></li>
+          <li><a href="fabrication-hvac.html">HVAC ductwork</a></li>
+          <li><a href="general-fabrication.html">General fabrication</a></li>
+          <li><a href="fabrication-misc.html">Industrial</a></li>
+          <li><a href="strut-channel.html">Strut channel</a></li>
           <li><a href="equipment.html">Shop &amp; equipment</a></li>
+          <li><a href="installation-services.html">Installation</a></li>
         </ul>
       </div>
       <div>
