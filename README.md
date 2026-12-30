@@ -13,7 +13,7 @@ Open `index.html` in a browser to preview it locally.
    - Until you do this, the form tells visitors to email info@TeamR2.com instead.
    - Submissions arrive by email with every field (request type, company, bid date, duct types, drawings link…).
    - The free plan doesn't accept file uploads, so the form asks for a *link* to drawings. If you want uploads later, Web3Forms Pro or Formspree paid plans support them.
-2. **Already set:** Indeed link (`indeed.com/cmp/R2-Fabrication-1/jobs`), 80,000 sq. ft., phone 817.720.6060, and hours Mon–Fri 7:00 am – 3:30 pm. You can change any of them in `build.py` → `S`.
+2. **Already set:** Indeed link (`indeed.com/cmp/R2-Fabrication-1/jobs`), 56,000 sq. ft., phone 817.720.6060, and hours Mon–Fri 7:00 am – 3:30 pm. You can change any of them in `build.py` → `S`.
 3. **Review these items.** Search the html for `CONFIRM` and `IDEA` comments:
    - `equipment.html`: confirmed so far are the CNC plasma table, CNC laser table, and 2 spiral machines. The rest (coil line, roll formers, shears, press brakes, ironworker, welders) I worked out from photos. Add counts, capacities, and makes if you want them shown.
    - `careers.html`: a comment listing typical roles you could add.
@@ -44,10 +44,13 @@ After launch, submit `https://www.teamr2.com/sitemap.xml` in Google Search Conso
 
 ```
 index.html                 Home
+manufacturing.html         Manufacturing overview (menu parent of the next five)
 fabrication-hvac.html      HVAC ductwork
+general-fabrication.html   General fabrication
 fabrication-misc.html      Industrial fabrication
+strut-channel.html         Strut channel
 installation-services.html Installation
-equipment.html             Shop & equipment (new)
+equipment.html             Shop & equipment
 about.html                 About + safety/standards
 careers.html               Careers → Indeed
 contact.html               Bid request form + map
