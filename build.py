@@ -130,7 +130,7 @@ def layout(filename, title, description, body, schema=True):
 "url":"{S["site_url"]}","email":"{S["email"]}",{('"telephone":"' + S["phone"] + '",') if S["phone"] else ""}
 "image":"{S["site_url"]}/images/hero.jpg","logo":"{S["site_url"]}/images/r2-logo.png",
 "address":{{"@type":"PostalAddress","streetAddress":"{S["street"]}","addressLocality":"{S["city"]}","addressRegion":"{S["state"]}","postalCode":"{S["zip"]}","addressCountry":"US"}},
-"areaServed":"Dallas–Fort Worth, Texas","description":"Sheet metal manufacturer: HVAC ductwork, general fabrication, industrial fabrication, and strut channel. Ductwork installation for mechanical contractors."}}
+"areaServed":"United States","description":"Sheet metal manufacturer: HVAC ductwork, general fabrication, industrial fabrication, and strut channel. Ductwork installation for mechanical contractors."}}
 </script>'''
     return f'''<!doctype html>
 <html lang="en">
@@ -185,7 +185,7 @@ def layout(filename, title, description, body, schema=True):
     <div class="foot-grid">
       <div>
         <div class="foot-brand"><img src="images/r2-logo.png" alt="" width="44" height="44"><span class="wordmark">TEAM <span>R2</span></span></div>
-        <p>{S["brand"]} manufactures HVAC ductwork, general sheet metal items, industrial fabrication, and strut channel in our {S["sqft"]} sq. ft. shop in North Fort Worth.</p>
+        <p>{S["brand"]} manufactures HVAC ductwork, general sheet metal items, industrial fabrication, and strut channel in our {S["sqft"]} sq. ft. shop in North Fort Worth. We ship anywhere.</p>
       </div>
       <div>
         <h4>What we do</h4>
@@ -240,14 +240,14 @@ PAGES = {}
 # HOME
 # ---------------------------------------------------------------------------
 PAGES["index.html"] = ("Team R2 | HVAC Ductwork & Sheet Metal Manufacturer | Fort Worth, TX",
-"Team R2 manufactures HVAC ductwork, general sheet metal items, industrial fabrication, and strut channel for mechanical contractors across Dallas–Fort Worth, with ductwork installation available.",
+"Team R2 manufactures HVAC ductwork, general sheet metal items, industrial fabrication, and strut channel in North Texas for mechanical contractors, and ships anywhere. Ductwork installation available.",
 f'''
 <section class="hero">
   <div class="hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">Saginaw · North Fort Worth, TX</span>
       <h1>Ductwork and sheet metal, manufactured <em>by people who’ve done the job.</em></h1>
-      <p class="lead">Team R2 is a sheet metal manufacturer serving mechanical contractors across Dallas–Fort Worth. We build HVAC ductwork, general fabrication, and industrial work, and we can install ductwork for contractors who don’t install their own.</p>
+      <p class="lead">Team R2 is a sheet metal manufacturer based in North Texas. We build HVAC ductwork, general fabrication, and industrial work, and ship it anywhere. We can also install ductwork for contractors who don’t install their own.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="contact.html">Request a Bid</a>
         <a class="btn btn-outline" href="manufacturing.html">See what we build</a>
@@ -299,7 +299,7 @@ f'''
           <li>Duct and fittings built to your drawings</li>
           <li>General fabrication, industrial work, and strut from the same shop</li>
           <li>No minimum order</li>
-          <li>Delivered to your job or picked up in Saginaw</li>
+          <li>Shipped to your job anywhere, or picked up in Saginaw</li>
         </ul>
         <a class="more" href="manufacturing.html">Manufacturing</a>
       </div>
@@ -344,7 +344,7 @@ f'''
       <li><h3>Send the scope</h3><p>Drawings, specs, a sketch, or a sample part.</p></li>
       <li><h3>Bid &amp; review</h3><p>We price the job and confirm lead time with you.</p></li>
       <li><h3>Fabricate</h3><p>Built in our shop from galvanized, Paintgrip, stainless, black iron, or aluminum.</p></li>
-      <li><h3>Deliver or pick up</h3><p>We deliver to the job, or you pick up at our Saginaw shop.</p></li>
+      <li><h3>Ship or pick up</h3><p>We ship to your job, wherever it is, or you pick up at our Saginaw shop.</p></li>
       <li><h3>Install</h3><p>Your crews install the duct, or ours can.</p></li>
     </ol>
   </div>
@@ -366,9 +366,9 @@ f'''
 # MANUFACTURING (overview). Manufacturing pages never mention installation; that belongs on the Installation page.
 # ---------------------------------------------------------------------------
 PAGES["manufacturing.html"] = ("Sheet Metal Manufacturing | Ductwork, General & Industrial Fabrication | Team R2",
-"Team R2 manufactures HVAC ductwork, general sheet metal items, industrial fabrication, and strut channel in Saginaw / North Fort Worth, Texas.",
+"Team R2 manufactures HVAC ductwork, general sheet metal items, industrial fabrication, and strut channel in Saginaw / North Fort Worth, Texas, and ships anywhere.",
 page_hero("Manufacturing", "What we manufacture",
-  f"HVAC ductwork, general fabrication, industrial work, and strut channel, built in our {S['sqft']} sq. ft. shop in North Fort Worth.",
+  f"HVAC ductwork, general fabrication, industrial work, and strut channel, built in our {S['sqft']} sq. ft. shop in North Fort Worth and shipped anywhere.",
   "Manufacturing", img="31",
   buttons='<div class="btn-row"><a class="btn btn-primary" href="contact.html">Request a Bid</a></div>')
 + f'''
@@ -393,7 +393,7 @@ page_hero("Manufacturing", "What we manufacture",
         <li>One fitting or a full building’s duct, with no minimum order</li>
         <li>Built from drawings, a sample part, or site measurements</li>
         <li>Capacity to 1/4″ plate</li>
-        <li>Delivery, or pickup at our Saginaw shop</li>
+        <li>Shipped anywhere, or picked up at our Saginaw shop</li>
       </ul>
       <a class="btn btn-outline" href="equipment.html">See the shop and equipment</a>
     </div>
@@ -500,9 +500,9 @@ page_hero("Strut channel", "Strut channel",
 # HVAC DUCTWORK
 # ---------------------------------------------------------------------------
 PAGES["fabrication-hvac.html"] = ("HVAC Ductwork Fabrication | Rectangular, Spiral, Oval & Welded | Team R2",
-"Rectangular, spiral round, flat oval, and welded duct and fittings in any size, including grease, flue, and fume exhaust, fabricated in Fort Worth.",
+"Rectangular, spiral round, flat oval, and welded duct and fittings in any size, including grease, flue, and fume exhaust, fabricated in Fort Worth and shipped anywhere.",
 page_hero("HVAC ductwork", "HVAC ductwork",
-  f"Our {S['sqft']} sq. ft. shop in North Fort Worth builds custom HVAC duct in any size and any quantity.",
+  f"Our {S['sqft']} sq. ft. shop in North Fort Worth builds custom HVAC duct in any size and any quantity, and ships it anywhere.",
   MFG_CRUMB + "HVAC Ductwork", img="13",
   buttons='<div class="btn-row"><a class="btn btn-primary" href="contact.html">Request a Bid</a></div>')
 + f'''
@@ -667,10 +667,10 @@ page_hero("Industrial", "Industrial fabrication",
 # ---------------------------------------------------------------------------
 # INSTALLATION
 # ---------------------------------------------------------------------------
-PAGES["installation-services.html"] = ("Ductwork Installation for Mechanical Contractors | Dallas–Fort Worth | Team R2",
-"Ductwork installation for mechanical contractors across DFW, backed by R2's own shop. From two-day jobs to multi-month projects.",
+PAGES["installation-services.html"] = ("Ductwork Installation for Mechanical Contractors | Texas | Team R2",
+"Ductwork installation for mechanical contractors across Texas, backed by R2's own shop. From two-day jobs to multi-month projects.",
 page_hero("Installation", "Ductwork installation",
-  "For mechanical contractors who don’t install their own duct. Our shop builds it and our crews install it.",
+  "For mechanical contractors across Texas who don’t install their own duct. Our shop builds it and our crews install it.",
   "Installation", img="10",
   buttons='<div class="btn-row"><a class="btn btn-primary" href="contact.html?type=install">Request an install bid</a></div>')
 + f'''
@@ -813,7 +813,7 @@ page_hero("About R2", "Built on decades in the trade.",
     <div class="grid g3">
       {feature("shield", "Safety first", "Safety training for our shop and field crews. Ask us for our safety documentation for your prequalification file.")}
       {feature("ruler", "Built to spec", "Gauge, reinforcement, and seams built to your project’s specified construction standard.")}
-      {feature("truck", "Serving DFW", "Based in Saginaw and serving Fort Worth, Dallas, Arlington, Denton, and all of North Texas.")}
+      {feature("truck", "Based in North Texas, shipping anywhere", "Our shop is in Saginaw. We work across Texas, including Dallas–Fort Worth, Austin, Houston, San Antonio, and Texarkana, and ship ductwork as far as California, Arizona, and Chicago.")}
     </div>
   </div>
 </section>
@@ -914,7 +914,7 @@ page_hero("Contact", "Request a bid",
 
           <h3 class="form-section">Project <span class="hint">(skip for general questions)</span></h3>
           <div><label for="project_name">Project name</label><input id="project_name" name="project_name" type="text"></div>
-          <div><label for="project_city">Project city</label><input id="project_city" name="project_city" type="text" placeholder="e.g. Fort Worth"></div>
+          <div><label for="project_city">Project city and state</label><input id="project_city" name="project_city" type="text" placeholder="City, state"></div>
           <div><label for="bid_date">Bid due date</label><input id="bid_date" name="bid_date" type="date"></div>
           <div><label for="need_by">Material needed on site by</label><input id="need_by" name="need_by" type="date"></div>
           <fieldset class="full">
