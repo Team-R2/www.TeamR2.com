@@ -707,6 +707,51 @@ page_hero("Installation", "Ductwork installation",
 
 <section>
   <div class="container">
+    <div class="section-head"><span class="eyebrow">In the details</span><h2>What an install job can include</h2>
+      <p class="lead">Every job is bid to its own drawings and specs. These are items our install scope has covered on past work.</p></div>
+    <div class="grid g2">
+      <div class="panel"><h3>Ductwork and accessories</h3>
+        <ul class="checklist">
+          <li>Lined and double wall ductwork</li>
+          <li>Stainless steel duct, including welded lab exhaust and duct at humidifiers</li>
+          <li>Hangers, supports, sealing, and duct labeling</li>
+          <li>Insulated flexible duct to diffusers</li>
+          <li>Flexible connectors and turning vanes</li>
+          <li>Duct access doors</li>
+        </ul></div>
+      <div class="panel"><h3>Dampers, air devices, and louvers</h3>
+        <ul class="checklist">
+          <li>Volume dampers, with remote cable operators above hard ceilings</li>
+          <li>Fire, smoke, and combination fire/smoke dampers</li>
+          <li>Motor operated control dampers and backdraft dampers</li>
+          <li>Grilles, registers, and diffusers, including HEPA filter diffusers</li>
+          <li>Wall louvers</li>
+          <li>Sound attenuators</li>
+        </ul></div>
+      <div class="panel"><h3>Labor for equipment you furnish</h3>
+        <ul class="checklist">
+          <li>VAV and fan powered terminal boxes, and air valves</li>
+          <li>Fans and ducted fan coil units</li>
+          <li>Duct mounted coils, humidifier manifolds, smoke detectors, and airflow stations</li>
+          <li>Air handling units, set together with your crew</li>
+          <li>Roof curbs located and set</li>
+          <li>Removal of existing ductwork on renovations</li>
+        </ul></div>
+      <div class="panel"><h3>Paperwork and field support</h3>
+        <ul class="checklist">
+          <li>3D shop drawings and as-built drawings</li>
+          <li>Submittals for the items we provide</li>
+          <li>Duct pressure testing when the specs call for it</li>
+          <li>A person to assist your test and balance contractor</li>
+          <li>Duct wrapped for delivery and openings kept covered during construction</li>
+          <li>Our own project management and field supervision</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container">
     <div class="section-head"><span class="eyebrow">Gallery</span><h2>Installation projects</h2></div>
     {gallery([("02","Service walkway with ductwork"),("08","Installed equipment housing"),("18","Duct run at ceiling"),("19","Installed grille"),("23","Spiral duct at ceiling"),("39","Exposed spiral duct"),("40","Spiral duct under roof trusses"),("43","Rectangular duct installation"),("50","Exposed round duct"),("56","Installed spiral duct"),("57","Mechanical room"),("26","Installed equipment")])}
   </div>
