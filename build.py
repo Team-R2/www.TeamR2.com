@@ -128,7 +128,9 @@ def layout(filename, title, description, body, schema=True):
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{S["site_url"]}/images/hero.jpg">
-<meta name="theme-color" content="#E65C00">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17181A" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,7 +144,7 @@ def layout(filename, title, description, body, schema=True):
 <div class="topbar">
   <div class="container">
     <div class="tb-left"><span>{addr_line}</span>{phone_top}</div>
-    <div class="tb-right"><a href="mailto:{S["email"]}">{S["email"]}</a><a href="contact.html?type=pickup">Stock pickup order</a></div>
+    <div class="tb-right"><a href="mailto:{S["email"]}">{S["email"]}</a></div>
   </div>
 </div>
 <header class="site-header">
@@ -245,7 +247,6 @@ f'''
     <div class="stat"><div class="num">3</div><div class="label">divisions: ductwork, industrial, installation</div></div>
     <div class="stat"><div class="num">5</div><div class="label">metals: galvanized, carbon, stainless, aluminum, copper</div></div>
     <div class="stat"><div class="num">1/4″</div><div class="label">plate capacity for industrial work</div></div>
-    <!-- IDEA: swap in real numbers once confirmed — years in business, lbs of duct per week, safety EMR -->
   </div>
 </section>
 
@@ -263,7 +264,6 @@ f'''
         <ul>
           <li>Custom duct built to your drawings</li>
           <li>Rectangular, spiral, flat oval, snap lock</li>
-          <li>Stock items ready for pickup</li>
           <li>No minimum order</li>
         </ul>
         <a class="more" href="fabrication-hvac.html">Sheet metal capabilities</a>
@@ -318,7 +318,7 @@ f'''
       <p class="lead">Our people have worked this trade as installers, shop hands, foremen, and managers. We know what your job needs before you have to ask.</p>
       <div class="grid" style="gap:22px;margin-top:26px">
         {feature("clock", "Fast turnaround", "Fabrication and installation are under one roof, so we can build for active jobs without waiting on outside suppliers.")}
-        {feature("box", "Stock and custom", "Common items are stocked for pickup. Custom orders come in any quantity, with no minimum.")}
+        {feature("box", "Any quantity", "One fitting or a full building’s duct, with no minimum order.")}
         {feature("ruler", "Specialty builds", "We can build from drawings, copy an existing part, or measure on site. We take on work other shops turn down.")}
       </div>
     </div>
@@ -357,18 +357,17 @@ f'''
 # HVAC DUCTWORK
 # ---------------------------------------------------------------------------
 PAGES["fabrication-hvac.html"] = ("Sheet Metal & HVAC Duct Fabrication | Rectangular, Spiral & Oval | Team R2",
-"Custom rectangular duct, spiral and flat oval pipe and fittings, snap lock, and angle rings, fabricated in Fort Worth, with stock items ready for pickup.",
+"Custom rectangular duct, spiral and flat oval pipe and fittings, snap lock, and angle rings, fabricated in Fort Worth in any quantity.",
 page_hero("HVAC ductwork", "Sheet metal fabrication",
-  f"Our {S['sqft']} sq. ft. shop in North Fort Worth builds HVAC duct in any quantity, and we keep common items in stock for quick pickup.",
+  f"Our {S['sqft']} sq. ft. shop in North Fort Worth builds custom HVAC duct in any quantity.",
   "Sheet Metal", img="13",
-  buttons='<div class="btn-row"><a class="btn btn-primary" href="contact.html">Request a Bid</a><a class="btn btn-outline" style="color:#fff;border-color:#fff" href="contact.html?type=pickup">Order stock for pickup</a></div>')
+  buttons='<div class="btn-row"><a class="btn btn-primary" href="contact.html">Request a Bid</a></div>')
 + f'''
 <section>
   <div class="container">
-    <div class="grid g2">
       <div class="panel">
         <h3>Custom fabricated to order</h3>
-        <ul class="checklist">
+        <ul class="checklist cols-2">
           <li>Rectangular duct and fittings</li>
           <li>Spiral pipe and fittings</li>
           <li>Flat oval spiral pipe and fittings</li>
@@ -377,19 +376,6 @@ page_hero("HVAC ductwork", "Sheet metal fabrication",
           <li>Angle rings</li>
         </ul>
       </div>
-      <div class="panel">
-        <h3>Stocked for quick pickup</h3>
-        <ul class="checklist">
-          <li>Snap lock pipe and fittings</li>
-          <li>Flexible duct</li>
-          <li>Dampers</li>
-          <li>Access doors</li>
-          <li>Angle rings</li>
-          <li>Sealer and fasteners</li>
-        </ul>
-        <a class="btn btn-dark" href="contact.html?type=pickup" style="margin-top:6px">Place a pickup order</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -433,7 +419,7 @@ page_hero("HVAC ductwork", "Sheet metal fabrication",
     {gallery([("01","Stainless housing with access doors"),("09","Duct fabrication area"),("12","Ironworker"),("14","Transition plenum"),("15","Duct assembly"),("16","Fabricated plenum"),("17","Round fitting"),("20","Rectangular-to-round transition"),("25","Duct with test port"),("27","Fabricator at machine"),("28","Roll forming line"),("31","Shop interior"),("33","Coil racks"),("36","Duct roller line"),("45","Curved duct panel"),("53","Custom transition fitting")])}
   </div>
 </section>
-{cta_band("Need duct for your next job?", "Custom orders, bulk quantities, or stock for pickup. Tell us what you need.")}
+{cta_band("Need duct for your next job?", "One fitting or a full building. Tell us what you need.")}
 ''')
 
 # ---------------------------------------------------------------------------
@@ -533,13 +519,11 @@ page_hero("Installation division", "Commercial installation",
       <span class="eyebrow">Scope</span>
       <h2>What our crews install</h2>
       <ul class="checklist">
-        <li>Rectangular, spiral, and flat oval supply, return, and exhaust duct</li>
-        <li>Grease duct and fume exhaust systems</li>
-        <li>Dust collector duct and connections</li>
-        <li>Supports, hangers, and bracing</li>
-        <li>Specialty housings and equipment built in our shop</li>
+        <li>Rectangular, round and oval spiral pipe, and long seam welded</li>
+        <li>Grease, flue, and fume/lab exhaust systems</li>
+        <li>Dust collectors and ductwork systems</li>
+        <li>Specialty housings</li>
       </ul>
-      <!-- CONFIRM this scope list with the install team before publishing -->
       <a class="btn btn-primary" href="contact.html?type=install">Tell us about your project</a>
     </div>
   </div>
@@ -649,15 +633,6 @@ page_hero("About R2", "Built on decades in the trade.",
   <div class="container">
     <div class="section-head"><span class="eyebrow">Safety &amp; standards</span><h2>Built right, built safe</h2>
       <p class="lead">Our duct is built to the construction standards your project specifies, and our crews work safely in the shop and on site.</p></div>
-    <!--
-      IDEA: GC prequalification teams look for these. Add the real values and remove this comment:
-      <div class="grid g4">
-        <div class="panel"><h3>EMR</h3><p>0.xx</p></div>
-        <div class="panel"><h3>SMACNA</h3><p>HVAC Duct Construction Standards, 4th ed. (2020)</p></div>
-        <div class="panel"><h3>OSHA</h3><p>OSHA 10/30 trained crews</p></div>
-        <div class="panel"><h3>Licensing</h3><p>TACLA #_____</p></div>
-      </div>
-    -->
     <div class="grid g3">
       {feature("shield", "Safety first", "Safety training for our shop and field crews. Ask us for our safety documentation for your prequalification file.")}
       {feature("ruler", "Built to spec", "Gauge, reinforcement, and seams built to your project’s specified construction standard.")}
@@ -735,7 +710,7 @@ page_hero("Contact", "Request a bid",
               <option data-key="fabinstall" value="Bid request: fabrication + installation">Bid request: fabrication + installation</option>
               <option data-key="install" value="Installation only">Installation only</option>
               <option data-key="industrial" value="Industrial / specialty fabrication">Industrial / specialty fabrication</option>
-              <option data-key="pickup" value="Stock order for pickup">Stock order for pickup</option>
+              <option data-key="pickup" value="Order for pickup">Order for pickup</option>
               <option data-key="general" value="General question">General question</option>
               <option data-key="careers" value="Careers question">Careers question</option>
             </select>
