@@ -426,6 +426,9 @@ page_hero("General fabrication", "General fabrication",
           <li>Hangers</li>
           <li>Sleeves</li>
           <li>Braces and supports</li>
+          <li>Roof adaptors</li>
+          <li>Platform covers</li>
+          <li>Burglar bars</li>
         </ul>
       </div>
       <div class="panel">
@@ -505,20 +508,35 @@ page_hero("HVAC ductwork", "HVAC ductwork",
 + f'''
 <section>
   <div class="container">
+    <div class="grid g2">
       <div class="panel">
-        <h3>Custom fabricated to order</h3>
-        <ul class="checklist cols-2">
+        <h3>Duct, fabricated to order</h3>
+        <ul class="checklist">
           <li>Rectangular duct and fittings</li>
-          <li>Spiral pipe and fittings</li>
+          <li>Spiral round pipe and fittings, 4″ to 108″</li>
           <li>Flat oval spiral pipe and fittings</li>
+          <li>Double wall and insulated round, oval, and rectangular duct</li>
           <li>Long seam welded pipe</li>
-          <li>Grease duct</li>
-          <li>Flue</li>
+          <li>Grease duct and flue</li>
           <li>Fume and lab exhaust duct</li>
+          <li>Perforated and PVC-coated duct</li>
           <li>Snap lock pipe and fittings</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Fittings and accessories</h3>
+        <ul class="checklist">
+          <li>Collars, spin-ins, conical taps, and saddle taps</li>
+          <li>Volume dampers and blast gates</li>
+          <li>Turning vanes</li>
+          <li>Flexible canvas connections</li>
+          <li>End plugs and couplings</li>
+          <li>TDC corners and clips</li>
+          <li>S-locks, slips, and drives</li>
           <li>Angle rings</li>
         </ul>
       </div>
+    </div>
   </div>
 </section>
 
@@ -533,19 +551,31 @@ page_hero("HVAC ductwork", "HVAC ductwork",
         <thead><tr><th>Metal</th><th>Gauge</th></tr></thead>
         <tbody>
           <tr><td>Galvanized steel</td><td>26 to 10 gauge</td></tr>
-          <tr><td>Paintgrip (galvanneal)</td><td>Any gauge</td></tr>
+          <tr><td>Paintgrip / paintlock (galvanneal)</td><td>Any gauge</td></tr>
           <tr><td>Stainless steel</td><td>Any gauge</td></tr>
           <tr><td>Black iron</td><td>Any gauge</td></tr>
           <tr><td>Aluminum</td><td>Any gauge</td></tr>
         </tbody>
       </table>
       </div>
+      <p style="margin-top:16px">Spiral pipe is available up to 16 gauge.</p>
     </div>
     <div class="split-img"><img src="images/full/34.jpg" alt="Coils of sheet metal staged on the shop floor" loading="lazy"></div>
   </div>
 </section>
 
 <section>
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Before it ships</span><h2>Drawings and prefabrication</h2></div>
+    <div class="grid g3">
+      {feature("ruler", "Shop drawings", "We can provide shop and submittal drawings for your fabrication order.")}
+      {feature("layers", "Takeoff", "Send the plans and we’ll take off the duct for your bid.")}
+      {feature("box", "Prefabricated sections", "Order duct in prefabricated sections with the taps already on.")}
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
   <div class="container split flip">
     <div>
       <span class="eyebrow">Bid faster</span>
@@ -563,7 +593,7 @@ page_hero("HVAC ductwork", "HVAC ductwork",
   </div>
 </section>
 
-<section class="section-alt">
+<section>
   <div class="container">
     <div class="section-head"><span class="eyebrow">Gallery</span><h2>Inside the shop</h2></div>
     {gallery([("01","Stainless housing with access doors"),("09","Duct fabrication area"),("12","Ironworker"),("14","Transition plenum"),("15","Duct assembly"),("16","Fabricated plenum"),("17","Round fitting"),("20","Rectangular-to-round transition"),("25","Duct with test port"),("27","Fabricator at machine"),("28","Roll forming line"),("31","Shop interior"),("33","Coil racks"),("36","Duct roller line"),("45","Curved duct panel"),("53","Custom transition fitting")])}
@@ -651,10 +681,10 @@ page_hero("Installation", "Ductwork installation",
     <div class="grid g3">
       {feature("box", "One source", "The duct and the crew come from the same company, so you have one call to make.")}
       {feature("bolt", "Faster lead times", "Our shop builds on demand for our active install jobs, so you get material sooner.")}
-      {feature("layers", "Projects big and small", "Two days of work or a months-long commercial project get the same experience and urgency.")}
+      {feature("truck", "Projects big and small", "Two days of work or a months-long commercial project get the same experience and urgency.")}
       {feature("users", "Experienced crews", "Our installers, foremen, and managers have worked every part of this trade.")}
-      {feature("tool", "Fixes come from our shop", "When something changes in the field, our own shop can make the new piece.")}
-      {feature("ruler", "Measured on site", "We can come measure the space and build to fit.")}
+      {feature("layers", "BIM coordination", "On jobs we install, we coordinate the ductwork model with the other trades and provide the submittal drawings.")}
+      {feature("tool", "Prefabricated in our shop", "Sections can leave our shop with the taps already on, so there is less to do in the field.")}
     </div>
   </div>
 </section>
@@ -894,6 +924,8 @@ page_hero("Contact", "Request a bid",
               <label><input type="checkbox" name="duct_types[]" value="Spiral round"> Spiral round</label>
               <label><input type="checkbox" name="duct_types[]" value="Flat oval"> Flat oval</label>
               <label><input type="checkbox" name="duct_types[]" value="Snap lock"> Snap lock</label>
+              <label><input type="checkbox" name="duct_types[]" value="Double wall / insulated"> Double wall / insulated</label>
+              <label><input type="checkbox" name="duct_types[]" value="Fittings and accessories"> Fittings and accessories</label>
               <label><input type="checkbox" name="duct_types[]" value="Welded / grease"> Welded / grease</label>
               <label><input type="checkbox" name="duct_types[]" value="Flue / fume / lab exhaust"> Flue / fume / lab exhaust</label>
               <label><input type="checkbox" name="duct_types[]" value="General fabrication"> General fabrication</label>
