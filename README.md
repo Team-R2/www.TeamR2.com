@@ -16,8 +16,6 @@ Open `index.html` in a browser to preview it locally.
 2. **Already set:** Indeed link (`indeed.com/cmp/R2-Fabrication-1/jobs`), 80,000 sq. ft., phone 817.720.6060, and hours Mon–Fri 7:00 am – 3:30 pm. You can change any of them in `build.py` → `S`.
 3. **Review these items.** Search the html for `CONFIRM` and `IDEA` comments:
    - `equipment.html`: confirmed so far are the CNC plasma table, CNC laser table, and 2 spiral machines. The rest (coil line, roll formers, shears, press brakes, ironworker, welders) I worked out from photos. Add counts, capacities, and makes if you want them shown.
-   - `installation-services.html`: the "What our crews install" list.
-   - `about.html`: a commented-out block for EMR, SMACNA edition, OSHA training, and license numbers (GCs ask for these).
    - `careers.html`: a comment listing typical roles you could add.
 4. **Privacy Policy and SMS Terms.** I rebuilt these from the pages on your current live site. Compare them with your originals, since your SMS (10DLC) registration may depend on the exact wording.
 5. **Photos (planned).** New photos are coming. To swap one in, save it as `images/full/NN.jpg` (about 1600px wide) plus `images/thumb/NN.jpg` (640px) using the same number, or add new numbers and reference them in `build.py`.
@@ -25,7 +23,7 @@ Open `index.html` in a browser to preview it locally.
 ## Editing later
 
 - **Easy way:** edit the settings or page text in `build.py`, then run `python build.py` (Python 3.8+, no installs). It regenerates every page with the same header and footer.
-- **Direct way:** edit any `.html` file. The header and footer are repeated in each file, so a nav change means editing every page. That's why `build.py` exists.
+- **Don't edit only the `.html` files.** The next run of `build.py` overwrites them, so the change comes back undone. Commit `build.py` and the `.html` files together.
 
 ## Hosting options (static, all fine)
 
@@ -57,4 +55,4 @@ thanks.html, 404.html, location.html (redirect), privacy-policy.html, sms.html
 css/style.css   js/site.js   images/   sitemap.xml   robots.txt   build.py
 ```
 
-Brand colors: orange `#E65C00` (changed from `#FF6700` on 2026-09-28 so every use passes contrast), black `#111111`, grey `#7B7D82`. Small orange text uses `#B84A00` and small grey text `#6C6E73`. Fonts: Barlow / Barlow Condensed (Google Fonts).
+Colors are variables at the top of `css/style.css`. The site follows the visitor's browser setting for light or dark mode; dark mode has its own values in the block right below. Fonts: Barlow / Barlow Condensed (Google Fonts).
