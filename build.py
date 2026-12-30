@@ -520,7 +520,6 @@ page_hero("HVAC ductwork", "HVAC ductwork",
           <li>Grease duct and flue</li>
           <li>Fume and lab exhaust duct</li>
           <li>Perforated and PVC-coated duct</li>
-          <li>Snap lock pipe and fittings</li>
         </ul>
       </div>
       <div class="panel">
